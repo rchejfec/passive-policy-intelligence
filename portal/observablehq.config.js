@@ -9,5 +9,5 @@ export default {
   base: "/passive-policy-intelligence",
   toc: false,
   root: "src",
-  footer: "G7 GovAI Grand Challenge Demo | Automated Environmental Scanning System"
+  footer: "G7 GovAI Grand Challenge Demo | Automated Environmental Scanning System | Ricardo Chejfec · ricardochejfec.com"
 };

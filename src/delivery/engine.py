@@ -239,9 +239,9 @@ def main(conn: psycopg2.extensions.connection) -> None:
     print(f"Generating digest with {total_items} items...")
     card_payload = renderer.render_digest_card(final_sections, len(all_articles))
     
-    webhook_url = os.getenv("TEAMS_WEBHOOK_URL")
+    webhook_url = os.getenv("TEAMS_WEBHOOK_URL_TEAM")
     if not webhook_url:
-        print("Error: TEAMS_WEBHOOK_URL not set.")
+        print("Error: TEAMS_WEBHOOK_URL_TEAM not set.")
         return
 
     try:

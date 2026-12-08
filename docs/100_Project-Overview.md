@@ -15,7 +15,49 @@ The development is guided by the following core values:
 
 The system is a modular pipeline that transforms raw information into an enriched, searchable knowledge base. It consists of three primary stages that are executed in sequence.
 
-### Stage 1: Data Ingestion
+```mermaid
+flowchart TB
+    subgraph Ingestion["Stage 1: Data Ingestion"]
+        RSS[RSS Feeds]
+        GA[Google Alerts]
+        RSS --> Collector
+        GA --> Collector
+        Collector[Article Collector] --> Dedup[Double-duplication]
+    end
+
+    subgraph Indexing["Stage 2: Vector Indexing"]
+        Embed[Sentence Transformers]
+        Chroma[(ChromaDB)]
+        Embed --> Chroma
+    end
+
+    subgraph Analysis["Stage 3: Analysis & Enrichment"]
+        Anchors[Semantic Anchors]
+        Filter[Relevance Filtering]
+        Enrich[Enrichment Engine]
+        Anchors --> Filter --> Enrich
+    end
+
+    subgraph Storage["Central Storage"]
+        PG[(Azure PostgreSQL)]
+    end
+
+    subgraph Delivery["Delivery Layers"]
+        Teams[Teams Digest]
+        Portal[Web Portal]
+        PowerBI[Power BI]
+    end
+
+    Dedup --> PG
+    PG --> Embed
+    Chroma --> Analysis
+    Enrich --> PG
+    PG --> Teams
+    PG --> Portal
+    PG --> PowerBI
+```
+
+### Stage 1: Data Ingestion ios cool
 
 This module is responsible for collecting raw data from various online sources. It uses a hybrid strategy that combines native RSS feeds with Google Alerts to ensure comprehensive coverage. All collected articles are stored and de-duplicated in a central **Azure Database for PostgreSQL**.
 

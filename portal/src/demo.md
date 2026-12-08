@@ -15,7 +15,7 @@ toc: false
   This project addresses <a href="https://impact.canada.ca/en/challenges/g7-govAI" target="_blank">Problem Statement 1: Information Management</a> by automating the daily search, ranking, and archiving of policy-relevant content.
   <br/><br/>
   <span style="font-size: 0.9em; color: #444;">
-    By <strong>Ricardo Chejfec</strong>
+    By <a href="https://ricardochejfec.com" target="_blank"><strong>Ricardo Chejfec</strong></a>
   </span>
 </div>
 
@@ -99,5 +99,5 @@ The system operates as an automated passive listener that continuously monitors 
 
 <div class="card card-narrow" style="background: #fff3cd; border-left: 4px solid #856404; margin-top: 2rem;">
   <strong>📅 G7 GovAI Grand Challenge Demo</strong><br/>
-  Passive Policy Intelligence | Built with Observable Framework
+  Passive Policy Intelligence | Built with Observable Framework | <a href="https://ricardochejfec.com" target="_blank">ricardochejfec.com</a>
 </div>
